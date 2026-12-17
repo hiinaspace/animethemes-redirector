@@ -58,3 +58,7 @@ server {
 - The proxy and video server are fully decoupled via `VIDEO_BASE_URL`, so you can run the proxy on Cloudflare Workers or any other platform while serving videos from elsewhere.
 - The `301` status means browsers and nginx both cache redirects. Each unique URL only needs one live API call.
 - AnimeThemes GraphQL API: `https://graphql.animethemes.moe/`
+
+## Container
+
+The `Dockerfile` builds a small bun image that listens on `PORT` (default 3824 in the image). Set `VIDEO_BASE_URL` as above. animethemes.vrg.party runs it in k8s next to an nginx that serves the files and caches the redirects (hiinaspace/fleet-infra `infra/my-cluster/animethemes`).
